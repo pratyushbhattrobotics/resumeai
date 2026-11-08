@@ -22,11 +22,12 @@
         <span></span><span></span>
       </button>
       <div class="nav-links">
-        <a href="#how-it-works">How it works</a>
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
-        <a class="nav-cta" href="#how-it-works">Explore ResumeAI <span aria-hidden="true">→</span></a>
-      </div>
+  <a href="#how-it-works">How it works</a>
+  <a href="#features">Features</a>
+  <a href="#pricing">Pricing</a>
+  <button class="nav-auth-button" id="loginButton">Log in</button>
+  <button class="nav-cta" id="signupButton">Get started <span aria-hidden="true">→</span></button>
+</div>
     </nav>
   </header>
 
@@ -184,6 +185,38 @@
       <div class="footer-bottom"><span>© <span id="year"></span> ResumeAI. All rights reserved.</span><span>Designed to help job seekers move forward with clarity.</span></div>
     </div>
   </footer>
+  <div class="auth-modal" id="authModal">
+  <div class="auth-box">
+    <button class="auth-close" id="authClose">&times;</button>
+
+    <h2 id="authTitle">Log in</h2>
+    <p id="authSubtitle">Welcome back to ResumeAI</p>
+
+    <form id="authForm">
+      <input
+        type="email"
+        id="authEmail"
+        placeholder="Email"
+        required
+      />
+
+      <input
+        type="password"
+        id="authPassword"
+        placeholder="Password"
+        required
+      />
+
+      <button type="submit" id="authSubmit">Log in</button>
+
+      <p id="authMessage"></p>
+    </form>
+
+    <button class="auth-switch" id="authSwitch">
+      Don't have an account? Sign up
+    </button>
+  </div>
+</div>
   <script src="script.js"></script>
 </body>
 </html>

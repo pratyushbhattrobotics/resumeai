@@ -1,0 +1,552 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --text: #17191c;
+  --muted: #6d727a;
+  --border: #e5e7eb;
+  --accent: #111111;
+  --green: #18794e;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+
+/* =========================
+   Header
+========================= */
+
+.dashboard-header {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  text-decoration: none;
+  color: var(--text);
+
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.user-email {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* =========================
+   Upgrade Button
+========================= */
+
+.upgrade-button {
+  border: none;
+  background: #111111;
+  color: white;
+
+  padding: 9px 15px;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.upgrade-button:hover {
+  background: #2c2c2c;
+}
+
+.upgrade-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* =========================
+   Logout Button
+========================= */
+
+.logout-button {
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--text);
+
+  padding: 9px 15px;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.logout-button:hover {
+  background: #f1f2f4;
+}
+
+
+/* =========================
+   Main
+========================= */
+
+.dashboard-main {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 70px 24px 100px;
+}
+
+
+/* =========================
+   Intro
+========================= */
+
+.dashboard-intro {
+  margin-bottom: 42px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.dashboard-intro h1 {
+  max-width: 720px;
+
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+
+.dashboard-intro p:not(.eyebrow) {
+  max-width: 650px;
+  margin-top: 22px;
+
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+
+/* =========================
+   Analysis Card
+========================= */
+
+.analysis-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 34px;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+
+/* =========================
+   Form Sections
+========================= */
+
+.form-section {
+  padding-bottom: 30px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-section:last-of-type {
+  margin-bottom: 0;
+}
+
+.form-section > label {
+  display: block;
+  margin-bottom: 12px;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+
+/* =========================
+   Upload
+========================= */
+
+.upload-box {
+  min-height: 190px;
+
+  border: 1.5px dashed #cdd1d6;
+  border-radius: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.upload-box:hover {
+  border-color: #777;
+  background: #fafafa;
+}
+
+.upload-box.dragover {
+  border-color: #111;
+  background: #f5f5f5;
+}
+
+.upload-label {
+  width: 100%;
+  min-height: 190px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+}
+
+.upload-icon {
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.upload-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.upload-description {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.selected-file {
+  margin-top: 12px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* =========================
+   Text Inputs
+========================= */
+
+#targetRole,
+#jobDescription {
+  width: 100%;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: white;
+  color: var(--text);
+
+  font-family: inherit;
+  font-size: 15px;
+
+  outline: none;
+  transition: 0.2s ease;
+}
+
+#targetRole {
+  height: 52px;
+  padding: 0 16px;
+}
+
+#jobDescription {
+  min-height: 220px;
+  padding: 16px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+#targetRole:focus,
+#jobDescription:focus {
+  border-color: #999;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.04);
+}
+
+#targetRole::placeholder,
+#jobDescription::placeholder {
+  color: #a1a5ab;
+}
+
+
+/* =========================
+   Analyze Button
+========================= */
+
+.analysis-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding-top: 4px;
+}
+
+.form-message {
+  color: #c0392b;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.analyze-button {
+  flex-shrink: 0;
+
+  border: none;
+  border-radius: 9px;
+
+  background: #111111;
+  color: white;
+
+  padding: 14px 21px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  transition: 0.2s ease;
+}
+
+.analyze-button:hover {
+  background: #2c2c2c;
+  transform: translateY(-1px);
+}
+
+.analyze-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* =========================
+   Results
+========================= */
+
+.results-section {
+  margin-top: 70px;
+  display: none;
+}
+
+.results-section.visible {
+  display: block;
+}
+
+.results-header {
+  margin-bottom: 24px;
+}
+
+.results-header .eyebrow {
+  margin-bottom: 10px;
+}
+
+.results-header h2 {
+  font-size: 32px;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+
+/* =========================
+   Match Score
+========================= */
+
+.match-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 30px;
+  margin-bottom: 18px;
+}
+
+.match-card-content {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.match-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.match-score {
+  font-size: 42px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.match-card-content p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* =========================
+   Result Cards
+========================= */
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.result-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.result-card-icon {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #eef7f2;
+
+  color: var(--green);
+  font-weight: 700;
+
+  margin-bottom: 18px;
+}
+
+.result-card h3 {
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+
+.result-card ul {
+  padding-left: 18px;
+}
+
+.result-card li {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 8px;
+}
+
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 760px) {
+
+  .header-inner {
+    padding: 16px 18px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .user-email {
+    display: none;
+  }
+
+  .upgrade-button,
+  .logout-button {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+
+  .dashboard-main {
+    padding: 50px 18px 70px;
+  }
+
+  .dashboard-intro h1 {
+    font-size: 40px;
+  }
+
+  .analysis-card {
+    padding: 24px;
+  }
+
+  .analysis-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .analyze-button {
+    justify-content: center;
+  }
+
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .match-card-content {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>ResumeAI — Dashboard</title>
+
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+  <!-- =========================
+       HEADER
+  ========================== -->
+
+  <header class="dashboard-header">
+
+    <div class="header-inner">
+
+      <a href="/" class="brand">
+        ResumeAI
+      </a>
+
+      <div class="header-actions">
+  <span class="user-email" id="userEmail">
+    demo@demo.com
+  </span>
+
+  <button
+    type="button"
+    class="upgrade-button"
+    id="upgradeButton"
+  >
+    Upgrade to Pro
+  </button>
+
+  <button
+    type="button"
+    class="logout-button"
+    id="logoutButton"
+  >
+    Log out
+  </button>
+</div>
+
+    </div>
+
+  </header>
+
+
+  <!-- =========================
+       MAIN
+  ========================== -->
+
+  <main class="dashboard-main">
+
+    <section class="dashboard-intro">
+
+      <p class="eyebrow">
+        RESUME ANALYSIS
+      </p>
+
+      <h1>
+        See how your resume matches the job
+      </h1>
+
+      <p>
+        Upload your resume, paste the job description,
+        and let ResumeAI identify your strongest matches,
+        skill gaps, and opportunities to improve.
+      </p>
+
+    </section>
+
+
+    <!-- =========================
+         ANALYSIS FORM
+    ========================== -->
+
+    <section class="analysis-card">
+
+      <div class="form-section">
+
+        <label for="resumeFile">
+          Your resume
+        </label>
+
+        <div
+          class="upload-box"
+          id="uploadBox"
+        >
+
+          <input
+            type="file"
+            id="resumeFile"
+            accept="application/pdf"
+            hidden
+          >
+
+          <label
+            for="resumeFile"
+            class="upload-label"
+          >
+
+            <span class="upload-icon">
+              ↑
+            </span>
+
+            <span class="upload-title">
+              Upload your resume
+            </span>
+
+            <span class="upload-description">
+              PDF files only
+            </span>
+
+            <span
+              class="selected-file"
+              id="selectedFile"
+            ></span>
+
+          </label>
+
+        </div>
+
+      </div>
+
+
+      <div class="form-section">
+
+        <label for="targetRole">
+          Target role
+        </label>
+
+        <input
+          type="text"
+          id="targetRole"
+          placeholder="e.g. Robotics Engineer"
+        >
+
+      </div>
+
+
+      <div class="form-section">
+
+        <label for="jobDescription">
+          Job description
+        </label>
+
+        <textarea
+          id="jobDescription"
+          rows="9"
+          placeholder="Paste the job description here..."
+        ></textarea>
+
+      </div>
+
+
+      <div class="analysis-actions">
+
+        <button
+          type="button"
+          class="analyze-button"
+          id="analyzeButton"
+        >
+
+          Analyze my resume
+
+          <span aria-hidden="true">
+            →
+          </span>
+
+        </button>
+
+        <p
+          class="form-message"
+          id="formMessage"
+        ></p>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         RESULTS
+    ========================== -->
+
+    <section
+      class="results-section"
+      id="resultsSection"
+    >
+
+      <div class="results-header">
+
+        <p class="eyebrow">
+          ANALYSIS RESULTS
+        </p>
+
+        <h2>
+          Your hiring gap
+        </h2>
+
+      </div>
+
+
+      <!-- Match Score -->
+
+      <div class="match-card">
+
+        <div class="match-card-content">
+
+          <span class="match-label">
+            Resume match
+          </span>
+
+          <div
+            class="match-score"
+            id="matchScore"
+          >
+            —
+          </div>
+
+          <p>
+            Based on your resume and the target job
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="results-grid">
+
+
+        <!-- Strong Matches -->
+
+        <div class="result-card">
+
+          <div class="result-card-icon">
+            ✓
+          </div>
+
+          <h3>
+            Strong matches
+          </h3>
+
+          <ul>
+            <li>
+              Your matching skills will appear here
+            </li>
+          </ul>
+
+        </div>
+
+
+        <!-- Skill Gaps -->
+
+        <div class="result-card">
+
+          <div class="result-card-icon">
+            !
+          </div>
+
+          <h3>
+            Skill gaps
+          </h3>
+
+          <ul>
+            <li>
+              Missing skills will appear here
+            </li>
+          </ul>
+
+        </div>
+
+
+        <!-- Recommendations -->
+
+        <div class="result-card">
+
+          <div class="result-card-icon">
+            +
+          </div>
+
+          <h3>
+            Recommendations
+          </h3>
+
+          <ul>
+            <li>
+              Personalized recommendations will appear here
+            </li>
+          </ul>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================
+       PDF.JS + DASHBOARD JS
+  ========================== -->
+
+  <script type="module">
+
+  import * as pdfjsLib from
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs";
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
+
+  window.pdfjsLib = pdfjsLib;
+
+  const script = document.createElement("script");
+
+  script.src = "dashboard.js";
+
+  document.body.appendChild(script);
+
+</script>
+
+</body>
+</html>
