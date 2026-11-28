@@ -46,7 +46,7 @@ module.exports = async (req, res) => {
         line_items: [
           {
             price:
-              "price_1UZf4rGk0d03f87yToGCgULD",
+  "price_1UgumQGo2UVARUlyduXOMDpx",
             quantity: 1
           }
         ],
